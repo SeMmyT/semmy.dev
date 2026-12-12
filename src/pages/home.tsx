@@ -1,25 +1,71 @@
-import { useState, useMemo } from "react";
-import { Lock, MessageCircle } from "lucide-react";
-import { ProjectCard } from "@/components/project-card";
-import { ProjectToolbar } from "@/components/project-toolbar";
-import {
-  projects,
-  categories,
-  type ViewMode,
-  type SortMode,
-} from "@/data/projects";
+import { ExternalLink } from "lucide-react";
 
-const privatePortfolio = [
-  { name: "Січ", hint: "Military-grade logistics and coordination platform" },
-  { name: "Кухня / WinningWarsLLC", hint: "Defense-tech operations and field management" },
-  { name: "Noosphere", hint: "Penetration testing and security audit framework" },
-  { name: "Trishchyna", hint: "Real estate analytics and market intelligence" },
-  { name: "METASHIELD", hint: "AI-powered metadata sanitization and OPSEC tooling" },
+const skills = [
+  {
+    area: "Technical sales",
+    detail:
+      "API product demos, technical qualification, objection handling, translating engineering capabilities into buyer value.",
+  },
+  {
+    area: "Account management",
+    detail:
+      "Enterprise portfolios under NDA, billing optimization, renewals, upsells and account reviews.",
+  },
+  {
+    area: "Partner work",
+    detail:
+      "Integration scoping and requirements translation between partner companies and engineering teams.",
+  },
+  {
+    area: "Operations",
+    detail:
+      "Fleet dispatch, real-time scheduling, load tracking, on-time performance, supervising teams of 15+ agents.",
+  },
+  {
+    area: "Implementation",
+    detail:
+      "Cloud phone systems (UCaaS): call flows, IVR, provisioning, number porting and go-live cutovers.",
+  },
+  {
+    area: "Technology",
+    detail:
+      "TypeScript, React, Python, REST APIs, browser automation, Docker and cloud infrastructure.",
+  },
+];
+
+const timeline = [
+  { year: "2013", label: "Retail & digital", note: "Electronics retail, SEO and content" },
+  { year: "2020", label: "Operations", note: "US fleet dispatch, dispatcher to supervisor" },
+  { year: "2023", label: "Technical sales", note: "API sales, accounts, CRM integrations" },
+  { year: "2026", label: "Comms & freight", note: "UCaaS implementation, freight tracking" },
+];
+
+const projects = [
+  {
+    name: "GoVantazh",
+    url: "https://govantazh.com",
+    description:
+      "Cargo management platform for freight brokers and carriers. Parses load offers from email, matches them to available drivers, and handles dispatch and driver updates through Telegram.",
+    tech: ["React", "TypeScript", "Python", "Docker"],
+  },
+  {
+    name: "ViaTex",
+    url: "https://viatex.com.ua",
+    description:
+      "Online store for a Ukrainian sock manufacturer. Catalog synced automatically from the producer's photo library, checkout with Nova Poshta delivery, admin panel for orders.",
+    tech: ["React", "TypeScript", "SQLite", "Nova Poshta API"],
+  },
+];
+
+const languages = [
+  { name: "English", level: "business fluent" },
+  { name: "Ukrainian", level: "native" },
+  { name: "Russian", level: "native" },
 ];
 
 function SectionDivider({ label }: { label: string }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="mb-4 flex items-center gap-3">
       <span className="font-mono text-xs uppercase tracking-widest text-text-muted">
         {label}
       </span>
@@ -29,34 +75,8 @@ function SectionDivider({ label }: { label: string }) {
 }
 
 export default function Home() {
-  const [view, setView] = useState<ViewMode>("grid");
-  const [sort, setSort] = useState<SortMode>("category");
-
-  const publicCount = projects.filter((p) => !p.private).length;
-  const privateCount = projects.filter((p) => p.private).length;
-
-  const sorted = useMemo(() => {
-    if (sort === "public")
-      return [...projects].sort((a, b) =>
-        a.private === b.private ? 0 : a.private ? 1 : -1
-      );
-    if (sort === "private")
-      return [...projects].sort((a, b) =>
-        a.private === b.private ? 0 : a.private ? -1 : 1
-      );
-    return projects;
-  }, [sort]);
-
-  const gridClass =
-    view === "ls"
-      ? ""
-      : view === "cat"
-        ? "grid gap-4"
-        : "grid gap-3 sm:grid-cols-2";
-
   return (
     <>
-      {/* Hero */}
       <section className="mb-16">
         <h1
           className="font-mono text-3xl font-bold tracking-wider text-text-primary lg:text-4xl"
@@ -65,99 +85,91 @@ export default function Home() {
           {">"} SeMmy_
         </h1>
         <p className="mt-2 font-mono text-sm uppercase tracking-widest text-text-muted">
-          software engineer :: dev tools :: infrastructure
+          technical sales :: operations :: builder
         </p>
         <p className="mt-6 max-w-lg text-sm leading-relaxed text-text-body">
-          Building developer tools and AI agent infrastructure in TypeScript
-          and Rust. Browser automation, cryptographic memory, voice pipelines,
-          and the systems that connect them.
+          13 years across sales, operations and technology. I translate
+          complex technical products into buyer language, manage enterprise
+          accounts, and connect partners with engineering teams. I also
+          build and run my own software products end to end.
         </p>
       </section>
 
-      {/* Projects */}
       <section className="mb-16">
-        <SectionDivider label="projects" />
-        <div className="mt-4">
-          <ProjectToolbar
-            view={view}
-            sort={sort}
-            onViewChange={setView}
-            onSortChange={setSort}
-            total={projects.length}
-            publicCount={publicCount}
-            privateCount={privateCount}
-          />
-
-          {sort === "category" ? (
-            categories.map((category) => {
-              const items = sorted.filter((p) => p.category === category);
-              if (items.length === 0) return null;
-              return (
-                <div key={category} className="mb-8">
-                  <p className="mb-3 font-mono text-[10px] uppercase tracking-widest text-text-muted">
-                    // {category}
-                  </p>
-                  <div className={gridClass}>
-                    {items.map((project) => (
-                      <ProjectCard
-                        key={project.name}
-                        project={project}
-                        view={view}
-                      />
-                    ))}
-                  </div>
-                </div>
-              );
-            })
-          ) : (
-            <div className={gridClass}>
-              {sorted.map((project) => (
-                <ProjectCard
-                  key={project.name}
-                  project={project}
-                  view={view}
-                />
-              ))}
+        <SectionDivider label="skills" />
+        <div className="grid gap-3 sm:grid-cols-2">
+          {skills.map(({ area, detail }) => (
+            <div key={area} className="border border-dashed border-border p-4">
+              <h3 className="mb-2 font-mono text-sm font-bold uppercase tracking-wider text-text-primary">
+                {area}
+              </h3>
+              <p className="text-sm leading-relaxed text-text-body">{detail}</p>
             </div>
-          )}
+          ))}
         </div>
       </section>
 
-      {/* Private Portfolio */}
       <section className="mb-16">
-        <SectionDivider label="private portfolio" />
-        <p className="mt-4 text-xs text-text-muted">
-          Select work under NDA or restricted access.
-        </p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          {privatePortfolio.map(({ name, hint }) => (
-            <div
-              key={name}
-              className="relative overflow-hidden border border-dashed border-border p-4"
-            >
-              <div className="mb-2 flex items-center gap-2">
-                <Lock className="h-3 w-3 text-text-muted" />
-                <span className="font-mono text-sm font-bold uppercase tracking-wider text-text-muted">
-                  {name}
-                </span>
-              </div>
-              <p className="text-sm text-text-body select-none blur-[5px]">
-                {hint}
+        <SectionDivider label="path" />
+        <div className="grid gap-4 sm:grid-cols-4">
+          {timeline.map(({ year, label, note }) => (
+            <div key={year}>
+              <p className="font-mono text-sm font-bold text-text-primary">{year}</p>
+              <p className="mt-1 font-mono text-xs uppercase tracking-wider text-text-secondary">
+                {label}
               </p>
+              <p className="mt-1 text-xs leading-relaxed text-text-body">{note}</p>
             </div>
           ))}
+        </div>
+      </section>
 
-          <a
-            href="https://wa.me/380992069421"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-col items-center justify-center gap-2 border border-dashed border-border-strong p-4 transition-all duration-150 hover:bg-surface-hover hover:shadow-[0_0_12px_rgba(74,222,128,0.15)]"
-          >
-            <MessageCircle className="h-5 w-5 text-text-secondary" />
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">
-              DM for access
-            </span>
-          </a>
+      <section className="mb-16">
+        <SectionDivider label="projects" />
+        <div className="grid gap-4">
+          {projects.map(({ name, url, description, tech }) => (
+            <a
+              key={name}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block border border-dashed border-border p-5 transition-all duration-150 hover:border-border-accent hover:shadow-[0_0_12px_rgba(74,222,128,0.15)]"
+            >
+              <div className="mb-2 flex items-center gap-2">
+                <span className="font-mono text-sm text-text-muted">{">"}</span>
+                <h3 className="font-mono text-sm font-bold uppercase tracking-wider text-text-primary">
+                  {name}
+                </h3>
+                <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-text-secondary">
+                  {url.replace("https://", "")}
+                  <ExternalLink className="h-2.5 w-2.5" />
+                </span>
+              </div>
+              <p className="mb-3 text-sm leading-relaxed text-text-body">{description}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {tech.map((tag) => (
+                  <span
+                    key={tag}
+                    className="border border-border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-text-muted"
+                  >
+                    [{tag}]
+                  </span>
+                ))}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="mb-16">
+        <SectionDivider label="languages" />
+        <div className="flex flex-wrap gap-x-8 gap-y-2">
+          {languages.map(({ name, level }) => (
+            <p key={name} className="text-sm text-text-body">
+              <span className="font-mono font-bold text-text-primary">{name}</span>{" "}
+              <span className="text-text-muted">· {level}</span>
+            </p>
+          ))}
         </div>
       </section>
     </>
