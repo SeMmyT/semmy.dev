@@ -88,7 +88,8 @@ export default function Home() {
           technical sales :: operations :: builder
         </p>
         <p className="mt-6 max-w-lg text-sm leading-relaxed text-text-body">
-          13 years across sales, operations and technology. I translate
+          3 years in technical sales, built on years of fleet operations,
+          retail and digital work. I translate
           complex technical products into buyer language, manage enterprise
           accounts, and connect partners with engineering teams. I also
           build and run my own software products end to end.
